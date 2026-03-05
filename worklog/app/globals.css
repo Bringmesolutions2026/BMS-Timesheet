@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body { font-family: 'DM Sans', system-ui, sans-serif; }
+  input, select, textarea, button { font-family: inherit; }
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="time"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.6);
+  }
+}
+
+@layer components {
+  .inp {
+    @apply w-full bg-card border border-border rounded-xl text-[#E2E8F0] text-base px-4 py-3 outline-none transition-colors focus:border-orange placeholder-muted;
+    -webkit-appearance: none;
+  }
+  .lbl {
+    @apply block text-muted text-xs font-bold uppercase tracking-wider mb-2;
+  }
+  .btn-primary {
+    @apply w-full bg-orange hover:bg-orange2 text-white font-bold text-base rounded-2xl h-14 transition-all active:scale-95 cursor-pointer border-none;
+  }
+  .btn-ghost {
+    @apply w-full bg-card hover:bg-border text-muted hover:text-[#E2E8F0] font-semibold text-sm rounded-2xl h-12 transition-all border border-border cursor-pointer;
+  }
+  .btn-danger {
+    @apply bg-transparent border border-danger text-danger hover:bg-red-950 font-semibold text-sm rounded-xl px-3 py-2 transition-all cursor-pointer;
+  }
+  .card {
+    @apply bg-card border border-border rounded-2xl p-4;
+  }
+  .page-shell {
+    @apply max-w-md mx-auto min-h-screen flex flex-col;
+  }
+  .hdr {
+    @apply flex items-center justify-between px-5 pt-6 pb-3;
+  }
+  .hdr-title {
+    @apply font-display text-2xl tracking-wide;
+  }
+  .back-btn {
+    @apply text-orange font-bold text-sm bg-transparent border-none cursor-pointer p-0;
+  }
+  .sec-title {
+    @apply px-5 mb-3 text-muted text-xs font-bold uppercase tracking-wider;
+  }
+  .stat-card {
+    @apply flex-1 bg-card border border-border rounded-2xl p-3 flex flex-col items-center gap-1;
+  }
+  .stat-num {
+    @apply font-display text-3xl text-orange leading-none;
+  }
+  .stat-lbl {
+    @apply text-muted text-[10px] font-bold uppercase tracking-wider;
+  }
+  .chip {
+    @apply inline-block bg-blue/10 border border-blue/30 text-blue rounded-full px-3 py-1 text-xs font-bold;
+  }
+  .badge-success {
+    @apply inline-block bg-success/10 border border-success/30 text-success rounded-full px-3 py-1 text-xs font-bold;
+  }
+  .badge-orange {
+    @apply inline-block bg-orange/10 border border-orange/30 text-orange rounded-full px-3 py-1 text-xs font-bold;
+  }
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #1F2D42; border-radius: 2px; }
+
+/* select arrow */
+select.inp {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+  appearance: none;
+}
